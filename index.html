@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories Forever - CG Central Youth 02</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- RESET & BASE STYLES --- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root{
+    --bg-dark: #0f111a;
+    --panel: #15161b;
+    --panel-strong: #1e1b4b;
+    --overlay-rgba: 18,19,26;
+    --overlay-alpha: 0.25;
+}
+
+body {
+    background: #0f111a;
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+
+/* --- HERO SECTION WITH PARTICLES --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 24px;
+    overflow: hidden;
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.section,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+
+.section {
+    background: transparent;
+    border-radius: 0;
+    padding: 80px 24px;
+}
+
+/* Overlay so canvas space animation shows behind content but stays readable */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(var(--overlay-rgba), calc(var(--overlay-alpha) * 1)), rgba(var(--overlay-rgba), calc(var(--overlay-alpha) * 0.9)));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* Flexbox untuk menyatukan judul utama dan tombol awan agar sejajar lurus */
+.hero-title-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #b9c7d6;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.scroll-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: white;
+    color: #4f46e5;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+.scroll-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* --- MAIN SECTION STYLES --- */
+.section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title h2 {
+    font-size: 2.25rem;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* --- PORTRAIT GALLERY GRID --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background: rgba(var(--overlay-rgba),0.12);
+    aspect-ratio: 9 / 16; 
+    width: 100%;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.6s ease;
+}
+
+    .gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* --- DESAIN TOMBOL AWAN PINK ASLI DI SAMPING JUDUL --- */
+.msg-bubble-btn {
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.msg-bubble-btn::after {
+    content: '🔔';
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: 1.1rem;
+    animation: ringBell 2.5s infinite ease-in-out;
+}
+
+/* --- VIDEO BUTTON --- */
+.video-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#ffb86b,#ff7eb3);
+    color: white;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,126,179,0.12);
+    z-index: 3;
+}
+.video-btn:hover { transform: scale(1.06); }
+
+/* Video modal */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    z-index: 10050;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.video-modal.active { opacity: 1; pointer-events: auto; }
+.video-modal .video-container {
+    width: 90%;
+    max-width: 900px;
+    background: rgba(6,9,20,0.95);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    position: relative;
+}
+.video-modal video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+.close-video-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #ffe4e6;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 5;
+}
+.video-error {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    color: #ffd6e0;
+    font-size: 0.95rem;
+}
+.video-embed iframe { width: 100%; height: 60vh; border-radius: 8px; }
+
+.msg-icon {
+    font-size: 1.8rem;
+    animation: pulseHeart 1.5s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.msg-bubble-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 30px rgba(255, 117, 140, 0.7);
+}
+
+/* --- MODAL SURAT (TEMA SOFT PINK CUTE DI LATAR BELAKANG GELAP) --- */
+.msg-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 11, 18, 0.85);
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    padding: 20px;
+}
+
+.msg-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-body {
+    background: linear-gradient(180deg, #fff5f7 0%, #fff0f5 100%);
+    width: 100%;
+    max-width: 600px;
+    height: 80vh;
+    max-height: 700px;
+    border-radius: 32px;
+    padding: 40px 24px;
+    box-shadow: 0 25px 60px rgba(255, 117, 140, 0.15);
+    position: relative;
+    transform: translateY(50px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.msg-modal.active .modal-body {
+    transform: translateY(0) scale(1);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: #ffe4e6;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #ff758c;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.close-modal-btn:hover {
+    background: #ffcbd1;
+    transform: rotate(90deg);
+}
+
+.modal-title {
+    text-align: center;
+    color: #ff5376;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+/* --- CHAT CONTAINER --- */
+.chat-stream-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+}
+
+.chat-bubble {
+    max-width: 85%;
+    padding: 16px 20px;
+    border-radius: 24px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: showBubble 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.chat-bubble.left {
+    background: white;
+    color: #334155;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #f1f5f9;
+}
+
+.chat-bubble.right {
+    background: linear-gradient(135deg, #ff758c 0%, #ff8fa3 100%);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-sender {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chat-bubble.left .chat-sender { color: #ff758c; }
+.chat-bubble.right .chat-sender { color: #ffe4e6; text-align: right; }
+
+.typing-indicator {
+    align-self: flex-start;
+    background: #e2e8f0;
+    padding: 12px 20px;
+    border-radius: 20px;
+    display: none;
+    gap: 5px;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: #94a3b8;
+    border-radius: 50%;
+    animation: blinkDots 1.4s infinite both;
+}
+.typing-indicator span:nth-child(2) { animation-delay: .2s; }
+.typing-indicator span:nth-child(3) { animation-delay: .4s; }
+
+/* --- EFEK HEART CONFETTI (HATI TERBANG) --- */
+.heart-confetti {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 1002;
+    animation: flyUp 3s linear forwards;
+    user-select: none;
+}
+
+/* --- INTERACTIVE LIGHTBOX --- */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 11, 18, 0.95);
+    z-index: 1002;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.lightbox.active { opacity: 1; pointer-events: auto; }
+.lightbox-content {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+.lightbox.active .lightbox-content { transform: scale(1); }
+
+.lightbox-btn {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s;
+    user-select: none;
+    z-index: 1003;
+}
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.25); }
+.close-btn { top: 20px; right: 20px; }
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+/* --- FOOTER --- */
+.footer {
+    background: transparent;
+    color: white;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    border-top: none;
+}
+.footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(var(--overlay-rgba), var(--overlay-alpha)), rgba(var(--overlay-rgba), var(--overlay-alpha)));
+    z-index: 0;
+    pointer-events: none;
+}
+.footer h2, .footer p { position: relative; z-index: 2; }
+.footer h2 { font-size: 2rem; margin-bottom: 12px; letter-spacing: 1px; }
+.footer p { color: #64748b; font-weight: 300; }
+
+/* --- ANIMATIONS --- */
+@keyframes showBubble { to { opacity: 1; transform: translateY(0); } }
+@keyframes blinkDots { 0% { opacity: .2; } 20% { opacity: 1; } 100% { opacity: .2; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+@keyframes pulseHeart { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes ringBell { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(15deg); } 20%, 40% { transform: rotate(-15deg); } 50% { transform: rotate(0); } }
+@keyframes flyUp { 0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 1; } 50% { opacity: 1; } 100% { transform: translateY(-10vh) translateX(var(--wobble)) scale(1.2); opacity: 0; } }
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.3rem; }
+    .hero-title-container { gap: 10px; }
+    .msg-bubble-btn { width: 45px; height: 45px; }
+    .msg-icon { font-size: 1.4rem; }
+    .hero-content p { font-size: 1.1rem; }
+    .section { padding: 60px 20px; }
+    .modal-body { padding: 30px 16px; border-radius: 24px; height: 85vh; }
+    .lightbox-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+        <!-- Wadah Flex khusus menyejajarkan Judul dan Tombol Awan Berdenyut -->
+        <div class="hero-title-container">
+            <button class="video-btn" id="open-video-btn" title="Tonton video">🎬</button>
+            <h1>Memories Forever</h1>
+            <button class="msg-bubble-btn" id="open-msg-btn">
+                <div class="msg-icon">☁️</div>
+            </button>
+        </div>
+        <p>Terima kasih telah menjadi bagian dari perjalanan, cerita, tawa, dan kenangan indah yang tidak akan pernah terlupakan.</p>
+        <a href="#galeri" class="scroll-btn">Lihat Kenangan ↓</a>
+    </div>
+</section>
+
+<!-- Galeri Foto Portrait Komplit -->
+<section class="section" id="galeri">
+    <div class="section-title">
+        <h2>📸 Galeri Kenangan</h2>
+    </div>
+    <div class="gallery">
+        <!-- 1 sampai 32 -->
+        <div class="gallery-item"><img src="image/foto%20(1).jpg" alt="Kenangan 1"></div>
+        <div class="gallery-item"><img src="image/foto%20(2).jpg" alt="Kenangan 2"></div>
+        <div class="gallery-item"><img src="image/foto%20(3).jpg" alt="Kenangan 3"></div>
+        <div class="gallery-item"><img src="image/foto%20(4).jpg" alt="Kenangan 4"></div>
+        <div class="gallery-item"><img src="image/foto%20(5).jpg" alt="Kenangan 5"></div>
+        <div class="gallery-item"><img src="image/foto%20(6).jpg" alt="Kenangan 6"></div>
+        <div class="gallery-item"><img src="image/foto%20(7).jpg" alt="Kenangan 7"></div>
+        <div class="gallery-item"><img src="image/foto%20(8).jpg" alt="Kenangan 8"></div>
+        <div class="gallery-item"><img src="image/foto%20(9).jpg" alt="Kenangan 9"></div>
+        <div class="gallery-item"><img src="image/foto%20(10).jpg" alt="Kenangan 10"></div>
+        <div class="gallery-item"><img src="image/foto%20(11).jpg" alt="Kenangan 11"></div>
+        <div class="gallery-item"><img src="image/foto%20(13).jpg" alt="Kenangan 13"></div>
+        <div class="gallery-item"><img src="image/foto%20(14).jpg" alt="Kenangan 14"></div>
+        <div class="gallery-item"><img src="image/foto%20(15).jpg" alt="Kenangan 15"></div>
+        <div class="gallery-item"><img src="image/foto%20(16).jpg" alt="Kenangan 16"></div>
+        <div class="gallery-item"><img src="image/foto%20(17).jpg" alt="Kenangan 17"></div>
+        <div class="gallery-item"><img src="image/foto%20(18).jpg" alt="Kenangan 18"></div>
+        <div class="gallery-item"><img src="image/foto%20(19).jpg" alt="Kenangan 19"></div>
+        <div class="gallery-item"><img src="image/foto%20(20).jpg" alt="Kenangan 20"></div>
+        <div class="gallery-item"><img src="image/foto%20(21).jpg" alt="Kenangan 21"></div>
+        <div class="gallery-item"><img src="image/foto%20(22).jpg" alt="Kenangan 22"></div>
+        <div class="gallery-item"><img src="image/foto%20(23).jpg" alt="Kenangan 23"></div>
+        <div class="gallery-item"><img src="image/foto%20(24).jpg" alt="Kenangan 24"></div>
+        <div class="gallery-item"><img src="image/foto%20(25).jpg" alt="Kenangan 25"></div>
+        <div class="gallery-item"><img src="image/foto%20(26).jpg" alt="Kenangan 26"></div>
+        <div class="gallery-item"><img src="image/foto%20(27).jpg" alt="Kenangan 27"></div>
+        <div class="gallery-item"><img src="image/foto%20(28).jpg" alt="Kenangan 28"></div>
+        <div class="gallery-item"><img src="image/foto%20(29).jpg" alt="Kenangan 29"></div>
+        <div class="gallery-item"><img src="image/foto%20(30).jpg" alt="Kenangan 30"></div>
+        <div class="gallery-item"><img src="image/foto%20(31).jpg" alt="Kenangan 31"></div>
+        <div class="gallery-item"><img src="image/foto%20(32).jpg" alt="Kenangan 32"></div>
+        
+        <!-- 33 sampai 99 -->
+        <div class="gallery-item"><img src="image/foto%20(33).jpg" alt="Kenangan 33"></div>
+        <div class="gallery-item"><img src="image/foto%20(34).jpg" alt="Kenangan 34"></div>
+        <div class="gallery-item"><img src="image/foto%20(35).jpg" alt="Kenangan 35"></div>
+        <div class="gallery-item"><img src="image/foto%20(36).jpg" alt="Kenangan 36"></div>
+        <div class="gallery-item"><img src="image/foto%20(37).jpg" alt="Kenangan 37"></div>
+        <div class="gallery-item"><img src="image/foto%20(38).jpg" alt="Kenangan 38"></div>
+        <div class="gallery-item"><img src="image/foto%20(39).jpg" alt="Kenangan 39"></div>
+        <div class="gallery-item"><img src="image/foto%20(40).jpg" alt="Kenangan 40"></div>
+        <div class="gallery-item"><img src="image/foto%20(41).jpg" alt="Kenangan 41"></div>
+        <div class="gallery-item"><img src="image/foto%20(42).jpg" alt="Kenangan 42"></div>
+        <div class="gallery-item"><img src="image/foto%20(43).jpg" alt="Kenangan 43"></div>
+        <div class="gallery-item"><img src="image/foto%20(44).jpg" alt="Kenangan 44"></div>
+        <div class="gallery-item"><img src="image/foto%20(45).jpg" alt="Kenangan 45"></div>
+        <div class="gallery-item"><img src="image/foto%20(46).jpg" alt="Kenangan 46"></div>
+        <div class="gallery-item"><img src="image/foto%20(47).jpg" alt="Kenangan 47"></div>
+        <div class="gallery-item"><img src="image/foto%20(48).jpg" alt="Kenangan 48"></div>
+        <div class="gallery-item"><img src="image/foto%20(49).jpg" alt="Kenangan 49"></div>
+        <div class="gallery-item"><img src="image/foto%20(50).jpg" alt="Kenangan 50"></div>
+        <div class="gallery-item"><img src="image/foto%20(51).jpg" alt="Kenangan 51"></div>
+        <div class="gallery-item"><img src="image/foto%20(52).jpg" alt="Kenangan 52"></div>
+        <div class="gallery-item"><img src="image/foto%20(53).jpg" alt="Kenangan 53"></div>
+        <div class="gallery-item"><img src="image/foto%20(54).jpg" alt="Kenangan 54"></div>
+        <div class="gallery-item"><img src="image/foto%20(55).jpg" alt="Kenangan 55"></div>
+        <div class="gallery-item"><img src="image/foto%20(56).jpg" alt="Kenangan 56"></div>
+        <div class="gallery-item"><img src="image/foto%20(57).jpg" alt="Kenangan 57"></div>
+        <div class="gallery-item"><img src="image/foto%20(58).jpg" alt="Kenangan 58"></div>
+        <div class="gallery-item"><img src="image/foto%20(59).jpg" alt="Kenangan 59"></div>
+        <div class="gallery-item"><img src="image/foto%20(60).jpg" alt="Kenangan 60"></div>
+        <div class="gallery-item"><img src="image/foto%20(61).jpg" alt="Kenangan 61"></div>
+        <div class="gallery-item"><img src="image/foto%20(62).jpg" alt="Kenangan 62"></div>
+        <div class="gallery-item"><img src="image/foto%20(63).jpg" alt="Kenangan 63"></div>
+        <div class="gallery-item"><img src="image/foto%20(64).jpg" alt="Kenangan 64"></div>
+        <div class="gallery-item"><img src="image/foto%20(65).jpg" alt="Kenangan 65"></div>
+        <div class="gallery-item"><img src="image/foto%20(66).jpg" alt="Kenangan 66"></div>
+        <div class="gallery-item"><img src="image/foto%20(67).jpg" alt="Kenangan 67"></div>
+        <div class="gallery-item"><img src="image/foto%20(68).jpg" alt="Kenangan 68"></div>
+        <div class="gallery-item"><img src="image/foto%20(69).jpg" alt="Kenangan 69"></div>
+        <div class="gallery-item"><img src="image/foto%20(70).jpg" alt="Kenangan 70"></div>
+        <div class="gallery-item"><img src="image/foto%20(71).jpg" alt="Kenangan 71"></div>
+        <div class="gallery-item"><img src="image/foto%20(72).jpg" alt="Kenangan 72"></div>
+        <div class="gallery-item"><img src="image/foto%20(73).jpg" alt="Kenangan 73"></div>
+        <div class="gallery-item"><img src="image/foto%20(74).jpg" alt="Kenangan 74"></div>
+        <div class="gallery-item"><img src="image/foto%20(75).jpg" alt="Kenangan 75"></div>
+        <div class="gallery-item"><img src="image/foto%20(76).jpg" alt="Kenangan 76"></div>
+        <div class="gallery-item"><img src="image/foto%20(77).jpg" alt="Kenangan 77"></div>
+        <div class="gallery-item"><img src="image/foto%20(78).jpg" alt="Kenangan 78"></div>
+        <div class="gallery-item"><img src="image/foto%20(79).jpg" alt="Kenangan 79"></div>
+        <div class="gallery-item"><img src="image/foto%20(80).jpg" alt="Kenangan 80"></div>
+        <div class="gallery-item"><img src="image/foto%20(81).jpg" alt="Kenangan 81"></div>
+        <div class="gallery-item"><img src="image/foto%20(82).jpg" alt="Kenangan 82"></div>
+        <div class="gallery-item"><img src="image/foto%20(83).jpg" alt="Kenangan 83"></div>
+        <div class="gallery-item"><img src="image/foto%20(84).jpg" alt="Kenangan 84"></div>
+        <div class="gallery-item"><img src="image/foto%20(85).jpg" alt="Kenangan 85"></div>
+        <div class="gallery-item"><img src="image/foto%20(86).jpg" alt="Kenangan 86"></div>
+        <div class="gallery-item"><img src="image/foto%20(87).jpg" alt="Kenangan 87"></div>
+        <div class="gallery-item"><img src="image/foto%20(88).jpg" alt="Kenangan 88"></div>
+        <div class="gallery-item"><img src="image/foto%20(89).jpg" alt="Kenangan 89"></div>
+        <div class="gallery-item"><img src="image/foto%20(90).jpg" alt="Kenangan 90"></div>
+        <div class="gallery-item"><img src="image/foto%20(91).jpg" alt="Kenangan 91"></div>
+        <div class="gallery-item"><img src="image/foto%20(92).jpg" alt="Kenangan 92"></div>
+        <div class="gallery-item"><img src="image/foto%20(93).jpg" alt="Kenangan 93"></div>
+        <div class="gallery-item"><img src="image/foto%20(94).jpg" alt="Kenangan 94"></div>
+        <div class="gallery-item"><img src="image/foto%20(95).jpg" alt="Kenangan 95"></div>
+        <div class="gallery-item"><img src="image/foto%20(96).jpg" alt="Kenangan 96"></div>
+        <div class="gallery-item"><img src="image/foto%20(97).jpg" alt="Kenangan 97"></div>
+        <div class="gallery-item"><img src="image/foto%20(98).jpg" alt="Kenangan 98"></div>
+        <div class="gallery-item"><img src="image/foto%20(99).jpg" alt="Kenangan 99"></div>
+
+        <!-- 100 sampai 124 -->
+        <div class="gallery-item"><img src="image/foto%20(100).jpg" alt="Kenangan 100"></div>
+        <div class="gallery-item"><img src="image/foto%20(101).jpg" alt="Kenangan 101"></div>
+        <div class="gallery-item"><img src="image/foto%20(102).jpg" alt="Kenangan 102"></div>
+        <div class="gallery-item"><img src="image/foto%20(103).jpg" alt="Kenangan 103"></div>
+        <div class="gallery-item"><img src="image/foto%20(104).jpg" alt="Kenangan 104"></div>
+        <div class="gallery-item"><img src="image/foto%20(105).jpg" alt="Kenangan 105"></div>
+        <div class="gallery-item"><img src="image/foto%20(106).jpg" alt="Kenangan 106"></div>
+        <div class="gallery-item"><img src="image/foto%20(107).jpg" alt="Kenangan 107"></div>
+        <div class="gallery-item"><img src="image/foto%20(108).jpg" alt="Kenangan 108"></div>
+        <div class="gallery-item"><img src="image/foto%20(109).jpg" alt="Kenangan 109"></div>
+        <div class="gallery-item"><img src="image/foto%20(110).jpg" alt="Kenangan 110"></div>
+        <div class="gallery-item"><img src="image/foto%20(111).jpg" alt="Kenangan 111"></div>
+        <div class="gallery-item"><img src="image/foto%20(112).jpg" alt="Kenangan 112"></div>
+        <div class="gallery-item"><img src="image/foto%20(113).jpg" alt="Kenangan 113"></div>
+        <div class="gallery-item"><img src="image/foto%20(114).jpg" alt="Kenangan 114"></div>
+        <div class="gallery-item"><img src="image/foto%20(115).jpg" alt="Kenangan 115"></div>
+        <div class="gallery-item"><img src="image/foto%20(116).jpg" alt="Kenangan 116"></div>
+        <div class="gallery-item"><img src="image/foto%20(117).jpg" alt="Kenangan 117"></div>
+        <div class="gallery-item"><img src="image/foto%20(118).jpg" alt="Kenangan 118"></div>
+        <div class="gallery-item"><img src="image/foto%20(119).jpg" alt="Kenangan 119"></div>
+        <div class="gallery-item"><img src="image/foto%20(120).jpg" alt="Kenangan 120"></div>
+        <div class="gallery-item"><img src="image/foto%20(121).jpg" alt="Kenangan 121"></div>
+        <div class="gallery-item"><img src="image/foto%20(122).jpg" alt="Kenangan 122"></div>
+        <div class="gallery-item"><img src="image/foto%20(124).jpg" alt="Kenangan 124"></div>
+    </div>
+</section>
+
+<!-- POP-UP MODAL SURAT DENGAN LIVE CHAT STREAMING -->
+<div class="msg-modal" id="msg-modal">
+    <div class="modal-body">
+        <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+        <div class="modal-title">💬 Live Chat Box Kenangan</div>
+        <div class="chat-stream-container" id="chat-stream">
+            <div class="typing-indicator" id="typing-box">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO MODAL (Google Drive preview embed) -->
+<div class="video-modal" id="video-modal">
+    <div class="video-container">
+        <button class="close-video-btn" id="close-video-btn">Tutup</button>
+        <div class="video-embed">
+            <iframe id="drive-iframe" src="https://www.youtube.com/embed/d0INqQf8EMc?rel=0&autoplay=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- Pop-up Lightbox Struktur -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-btn close-btn" id="close-btn">&times;</button>
+    <button class="lightbox-btn prev-btn" id="prev-btn">&#10094;</button>
+    <img src="" class="lightbox-content" id="lightbox-img" alt="Enlarged view">
+    <button class="lightbox-btn next-btn" id="next-btn">&#10095;</button>
+</div>
+
+<footer class="footer">
+    <h2>🔥 CG Central Youth 02 🔥</h2>
+    <p>Once a family, always a family.</p>
+</footer>
+
+<script>
+// 1. ENGINE ANIMASI PARTIKEL BACKGROUND HERO
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.8 + 0.6;
+        this.speedX = Math.random() * 0.2 - 0.1;
+        this.speedY = Math.random() * 1.2 + 0.8;
+        this.opacity = Math.random() * 0.6 + 0.3;
+        this.twinkle = Math.random() * 0.03 + 0.01;
+        this.hue = 190 + Math.random() * 60;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.opacity += this.twinkle * (Math.random() > 0.5 ? 1 : -1);
+        if (this.opacity < 0.2) this.opacity = 0.2;
+        if (this.opacity > 1) this.opacity = 1;
+        if (this.y > canvas.height + 10) {
+            this.y = -10;
+            this.x = Math.random() * canvas.width;
+        }
+        if (this.x < -10) this.x = canvas.width + 10;
+        if (this.x > canvas.width + 10) this.x = -10;
+    }
+    draw() {
+        ctx.save();
+        ctx.fillStyle = `hsla(${this.hue}, 100%, 90%, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+class Planet {
+    constructor(x, y, radius, colors, glow) {
+        this.x = x;
+        this.y = y;
+        this.radius = radius;
+        this.colors = colors;
+        this.glow = glow;
+        this.angle = Math.random() * Math.PI * 2;
+        this.pulse = Math.random() * 0.02 + 0.01;
+        this.baseRadius = radius;
+    }
+    update() {
+        this.angle += 0.002;
+        this.radius = this.baseRadius + Math.sin(this.angle * 1.5) * (this.baseRadius * 0.03);
+    }
+    draw() {
+        const gradient = ctx.createRadialGradient(
+            this.x - this.radius * 0.2,
+            this.y - this.radius * 0.2,
+            this.radius * 0.1,
+            this.x,
+            this.y,
+            this.radius
+        );
+        gradient.addColorStop(0, this.colors[0]);
+        gradient.addColorStop(0.45, this.colors[1]);
+        gradient.addColorStop(1, this.colors[2]);
+
+        ctx.save();
+        ctx.shadowColor = this.colors[2];
+        ctx.shadowBlur = this.glow;
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = Math.max(1.5, this.radius * 0.06);
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, this.radius * 1.15, this.radius * 0.4, this.angle * 0.6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
+let planets = [];
+
+function initParticles() {
+    particles = [];
+    const count = window.innerWidth < 768 ? 60 : 140;
+    for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+    }
+
+    const planetPalette = [ ['#c7d2fe','#60a5fa','#1e3a8a'], ['#dbeafe','#60a5fa','#1e293b'], ['#e9d5ff','#8b5cf6','#4c1d95'] ];
+    planets = [
+        new Planet(canvas.width * 0.2, canvas.height * 0.22, 45, planetPalette[0], 28), // Venus-ish
+        new Planet(canvas.width * 0.8, canvas.height * 0.18, 65, planetPalette[1], 40), // Big planet
+        new Planet(canvas.width * 0.55, canvas.height * 0.6, 38, planetPalette[0], 24), // Neptune-like
+        new Planet(canvas.width * 0.75, canvas.height * 0.7, 30, planetPalette[2], 20) // Accent planet
+    ];
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Keep canvas fully cleared so particles and planets render sharply
+    // (no semi-transparent overlay here to avoid blur/trails)
+
+    planets.forEach(planet => {
+        planet.update();
+        planet.draw();
+    });
+
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+
+// 2. LOGIKA LIGHTBOX GALLERY (KLIK & GESER FOTO)
+const galleryItems = document.querySelectorAll('.gallery-item img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('close-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+let currentIndex = 0;
+
+function showImage(index) {
+    if (index >= galleryItems.length) currentIndex = 0;
+    else if (index < 0) currentIndex = galleryItems.length - 1;
+    else currentIndex = index;
+    lightboxImg.src = galleryItems[currentIndex].src;
+}
+
+galleryItems.forEach((item, index) => {
+    item.parentElement.addEventListener('click', () => {
+        lightbox.classList.add('active');
+        showImage(index);
+    });
+});
+
+closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+
+// 3. LOGIKA LIVE CHAT STREAMING + BALON HATI TERBANG
+const openMsgBtn = document.getElementById('open-msg-btn');
+const msgModal = document.getElementById('msg-modal');
+const closeModalBtn = document.getElementById('close-modal-btn');
+const chatStream = document.getElementById('chat-stream');
+const typingBox = document.getElementById('typing-box');
+
+const heartStyles = ['💖', '💗', '🌸', '❤️', '💕', '✨'];
+
+const chatMessages = [
+    { sender: 'Reva', side: 'left', text: 'Kak selamat memasuki bab baru, walaupun sedih brutal, tapi aku percaya Tuhan lagi bawa kakak ke tempat yang lebih luas untuk melayani.<br><br>Ingat2 kita terus ya kak, terutama aku. Terima kasih untuk 4 bulannya yg sangat berkesan, yg gak bakal aku lupain, punya CGL SECANTIK SEIMUT SEBAIK POKOKNYA THE BEST IN THE WORLD.<br><br>Semenjak tau kaka mw naik ke pro M, aku jd mikir coba ya kita ketemu dari dulu, tapi aku lupa jarak umur kita, kalo joink dari kemarin pasti masuknya CG teens wkwkwk (jgn marah kak cm bercanda), bersyukur bgt Tuhan pertemukan kita, dan aku percaya gaada yg kebetulan kita bisa ketemu, lewat kaka aku belajar banyak, yg gak ush disebut di sini, kalo penasaran plis PC aku hahaha.<br><br>Sm 1 terakhir, kak walaupun udh pisah CG aku berharap kakak tetap bakal jd mentorku, tetap kirimin SATE, dll.<br>INTINYA AKU SAYANG BANGET SM KAKAK, jujur gk nyangka sih seorang aku bisa sayang segininya sm orang lain, terutama yg baru kenal 4 bulan, emg pesona CGL agak laen.<br><br>Ayat : 1 Samuel 16:7<br>- Bukan yang dilihat manusia yang dilihat Allah; manusia melihat apa yang di depan mata, tetapi TUHAN melihat hati.' },
+    { sender: 'Teman Seperjuangan', side: 'left', text: 'Sampai bertemu lagi di masa depan dengan versi terbaik dari diri kita masing-masing. Terlalu banyak memori gila dan indah di kelas ini yang gabakal terlupakan! ❤️' },
+    { sender: 'Kevin Gilbert Ruru', side: 'right', text: 'Terima kasih banyak ya untuk semua cerita, tawa, dan perjuangan yang telah kita lalui bersama selama ini. Semoga langkahmu ke depan selalu diberkati dan penuh keberhasilan! Tuhan memberkati setiap langkahmu. 🌸' }
+];
+
+function createHeartBurst() {
+    const burstCount = 35; 
+    for (let i = 0; i < burstCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-confetti');
+        heart.innerText = heartStyles[Math.floor(Math.random() * heartStyles.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 0.8 + 's';
+        heart.style.setProperty('--wobble', (Math.random() * 150 - 75) + 'px');
+        heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 3800);
+    }
+}
+
+function streamChats() {
+    chatStream.innerHTML = '';
+    chatStream.appendChild(typingBox);
+    let msgIndex = 0;
+
+    function nextMessage() {
+        if (msgIndex < chatMessages.length) {
+            typingBox.style.display = 'flex';
+            if (chatMessages[msgIndex].side === 'right') {
+                typingBox.style.alignSelf = 'flex-end';
+            } else {
+                typingBox.style.alignSelf = 'flex-start';
+            }
+            chatStream.scrollTop = chatStream.scrollHeight;
+
+            setTimeout(() => {
+                typingBox.style.display = 'none';
+                
+                const bubble = document.createElement('div');
+                bubble.classList.add('chat-bubble', chatMessages[msgIndex].side);
+                bubble.innerHTML = `<span class="chat-sender">${chatMessages[msgIndex].sender}</span>${chatMessages[msgIndex].text}`;
+                
+                chatStream.insertBefore(bubble, typingBox);
+                chatStream.scrollTop = chatStream.scrollHeight;
+                
+                msgIndex++;
+                setTimeout(nextMessage, 1200);
+            }, 1500);
+        }
+    }
+    nextMessage();
+}
+
+openMsgBtn.addEventListener('click', () => {
+    msgModal.classList.add('active');
+    createHeartBurst(); 
+    streamChats();      
+});
+
+closeModalBtn.addEventListener('click', () => {
+    msgModal.classList.remove('active');
+});
+
+msgModal.addEventListener('click', (e) => {
+    if (e.target === msgModal) msgModal.classList.remove('active');
+});
+
+// Video modal controls (Google Drive iframe)
+const openVideoBtn = document.getElementById('open-video-btn');
+const videoModal = document.getElementById('video-modal');
+const closeVideoBtn = document.getElementById('close-video-btn');
+const driveIframe = document.getElementById('drive-iframe');
+const originalIframeSrc = driveIframe ? driveIframe.src : '';
+
+openVideoBtn.addEventListener('click', () => {
+    if (driveIframe) driveIframe.src = originalIframeSrc;
+    videoModal.classList.add('active');
+});
+
+closeVideoBtn.addEventListener('click', () => {
+    videoModal.classList.remove('active');
+    if (driveIframe) driveIframe.src = '';
+});
+
+videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) {
+        videoModal.classList.remove('active');
+        if (driveIframe) driveIframe.src = '';
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+        videoModal.classList.remove('active');
+        if (driveIframe) driveIframe.src = '';
+    }
+});
+</script>
+
+</body>
+</html>
